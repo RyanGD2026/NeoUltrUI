@@ -100,11 +100,10 @@ impl App {
         F: FnOnce(&mut UIContent) + 'static,
     {
         let event_loop = EventLoop::new()?;
-        event_loop.set_control_flow(ControlFlow::Wait);
         let mut handler = AppHandler::new(self.config.clone(), build_ui);
         event_loop.run_app(&mut handler)?;
         if let Some(error) = handler.initialization_error {
-            return Err(NeoUltrUIError::Window(error));
+            return Err(NeoUltrUIError::Rendering(error));
         }
         Ok(())
     }
@@ -165,6 +164,7 @@ impl AppHandler {
 }
 impl ApplicationHandler for AppHandler {
     fn resumed(&mut self, event_loop: &ActiveEventLoop) {
+        event_loop.set_control_flow(ControlFlow::Wait);
         if self.window.is_some() { return; }
 
         let attributes = Window::default_attributes()

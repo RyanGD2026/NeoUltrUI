@@ -15,7 +15,7 @@ pub mod renderer;
 pub mod ui_content;
 pub mod widgets;
 
-pub use app::{App, FrameType, RunApp};
+pub use app::{app, App, FrameType, RunApp};
 pub use color::Color;
 pub use error::NeoUltrUIError;
 pub use fonts::{FontFamily, Fonts};

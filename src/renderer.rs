@@ -87,7 +87,7 @@ impl Renderer {
             paint.set_color(tiny_skia::Color::from_rgba8(
                 glyph_color.r(), glyph_color.g(), glyph_color.b(), glyph_color.a(),
             ));
-            pixmap.fill_rect(&rect, &paint, Transform::identity(), None);
+            pixmap.fill_rect(rect, &paint, Transform::identity(), None);
         });
     }
 }
@@ -98,7 +98,7 @@ fn fill_rect(pixmap: &mut Pixmap, rect: Rect, color: Color) {
     };
     let mut paint = Paint::default();
     paint.set_color(color.to_skia());
-    pixmap.fill_rect(&rect, &paint, Transform::identity(), None);
+    pixmap.fill_rect(rect, &paint, Transform::identity(), None);
 }
 fn draw_button(pixmap: &mut Pixmap, style: &ButtonStyle) {
     fill_rect(pixmap, style.bounds, style.background);

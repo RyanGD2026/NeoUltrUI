@@ -9,7 +9,8 @@ use winit::{
     window::{Window, WindowId},
 };
 
-use crate::{NeoUltrUIError, Point, Renderer, UIContent};
+use crate::{NeoUltrUIError, Point, UIContent};
+use crate::renderer::Renderer;
 
 /// Native window frame style.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -103,7 +104,11 @@ impl App {
         let mut handler = AppHandler::new(self.config.clone(), build_ui);
         event_loop.run_app(&mut handler)?;
         if let Some(error) = handler.initialization_error {
-            return Err(NeoUltrUIError::Rendering(error));
+            return if handler.window.is_some() {
+                Err(NeoUltrUIError::Rendering(error))
+            } else {
+                Err(NeoUltrUIError::Window(error))
+            };
         }
         Ok(())
     }
@@ -115,6 +120,17 @@ impl App {
     {
         self.run(build_ui)
     }
+}
+
+/// Convenience entry point that creates an App and passes it to a configuration closure.
+///
+/// This enables the namespace-style form: neoultrui::app(|app| { ... }).
+pub fn app<F>(configure: F)
+where
+    F: FnOnce(&mut App),
+{
+    let mut application = App::new();
+    configure(&mut application);
 }
 
 struct AppHandler {

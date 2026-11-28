@@ -1,0 +1,26 @@
+[package]
+name = "neoultrui"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "A native Rust GUI framework with a simple, component-oriented API"
+license = "MIT"
+repository = "https://github.com/RyanGD2026/NeoUltrUI"
+readme = "README.md"
+keywords = ["gui", "ui", "windowing", "native"]
+categories = ["gui"]
+
+[dependencies]
+cosmic-text = "0.19.0"
+softbuffer = "0.4.8"
+thiserror = "2.0"
+tiny-skia = "0.12.0"
+winit = "0.30.13"
+
+[[example]]
+name = "hello_world"
+path = "examples/hello_world.rs"
+
+[[example]]
+name = "minimal"
+path = "examples/minimal.rs"
